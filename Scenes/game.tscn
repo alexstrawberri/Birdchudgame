@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bg736is62efhb"]
+
+[ext_resource type="PackedScene" uid="uid://1jymfu453irl" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://bsymvklafjqps" path="res://Scenes/Enemy.tscn" id="2_qxrlw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+size = Vector2(563, 105)
+
+[node name="Game" type="Node2D" unique_id=1876252241]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=170748807]
+scale = Vector2(2.4, 2.4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1827169969]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1916633316]
+position = Vector2(859, -95)
+scale = Vector2(2.4, 2.4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1391210086]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="Player" parent="." unique_id=983551029 instance=ExtResource("1_ebmjs")]
+position = Vector2(-181, -252)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=823387559]
+
+[node name="StaticBody2D3" parent="." unique_id=147535040 instance=ExtResource("2_qxrlw")]
+position = Vector2(68.00003, -257)
+scale = Vector2(0.21710122, 0.21710122)

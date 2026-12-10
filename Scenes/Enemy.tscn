@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bsymvklafjqps"]
+
+[ext_resource type="Script" uid="uid://ctqsoqyrkds1j" path="res://Scripts/static_body_2d.gd" id="1_tt7e2"]
+[ext_resource type="Texture2D" uid="uid://cwdf3pnhngy3" path="res://Sprites/Screenshot 2026-12-05 215637.png" id="2_s7bn3"]
+[ext_resource type="Script" uid="uid://bpeonx7johlpd" path="res://Scripts/HurtboxClass.gd" id="3_xeo28"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jpr5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s7bn3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axjua"]
+size = Vector2(320.55048, 419.50537)
+
+[node name="ernemy" type="StaticBody2D" unique_id=147535040 node_paths=PackedStringArray("CollisionShape")]
+scale = Vector2(0.6784408, 0.6784408)
+collision_layer = 2
+script = ExtResource("1_tt7e2")
+health = 300
+CollisionShape = NodePath("CollisionShape2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1376544261]
+sprite_frames = SubResource("SpriteFrames_2jpr5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=63987050]
+scale = Vector2(18.274906, 18.274906)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1208721641]
+collision_layer = 2
+script = ExtResource("3_xeo28")
+metadata/_custom_type_script = "uid://bpeonx7johlpd"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hurtbox" unique_id=2116900659]
+position = Vector2(-1.4739574, 1.4739667)
+scale = Vector2(1.1311669, -0.8573148)
+shape = SubResource("RectangleShape2D_axjua")
+debug_color = Color(0.8920909, 0.30442956, 0.29395077, 0.41960785)
+
+[connection signal="enemyhurt" from="Hurtbox" to="." method="_on_hurtbox_enemyhurt"]
