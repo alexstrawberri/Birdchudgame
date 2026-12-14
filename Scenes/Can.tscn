@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://cn0bg3nait4sw"]
+
+[ext_resource type="Script" uid="uid://fr0uwdva1j0m" path="res://Scripts/RangedEnemy.gd" id="1_ioapw"]
+[ext_resource type="Texture2D" uid="uid://581g10nx3tgr" path="res://Sprites/Can/CanIdle0000.png" id="2_3yqq0"]
+[ext_resource type="PackedScene" uid="uid://dbvodpc7yvl" path="res://Scenes/can_head.tscn" id="2_iycek"]
+[ext_resource type="Texture2D" uid="uid://cyt36ssnnkuy7" path="res://Sprites/Can/CanDead.png" id="3_j3db0"]
+[ext_resource type="Texture2D" uid="uid://cgil2v3u4h3gs" path="res://Sprites/Can/CanIdle0001.png" id="3_tgxfr"]
+[ext_resource type="Texture2D" uid="uid://bpflrnkx7tams" path="res://Sprites/Can/CanIdle0002.png" id="4_uxs43"]
+[ext_resource type="Script" uid="uid://bpeonx7johlpd" path="res://Scripts/HurtboxClass.gd" id="5_3yqq0"]
+[ext_resource type="Texture2D" uid="uid://doctjbg5y8wko" path="res://Sprites/Can/Throw/CanThrow0000.png" id="5_ioapw"]
+[ext_resource type="Texture2D" uid="uid://6nfwkporku6u" path="res://Sprites/Can/Throw/CanThrow0001.png" id="6_iycek"]
+[ext_resource type="Texture2D" uid="uid://daupydojbglhr" path="res://Sprites/Can/CanStunned.png" id="7_f2pfo"]
+[ext_resource type="Texture2D" uid="uid://csfstmsy82qqo" path="res://Sprites/Can/Throw/CanThrow0002.png" id="7_mtjvw"]
+[ext_resource type="Texture2D" uid="uid://6rrv10d58dgj" path="res://Sprites/Can/Throw/CanThrow0003.png" id="8_j3db0"]
+[ext_resource type="Texture2D" uid="uid://dr5rvpkeokfqo" path="res://Sprites/Can/Throw/CanThrow0004.png" id="9_f2pfo"]
+[ext_resource type="Texture2D" uid="uid://c5ouqn7ddbck2" path="res://Sprites/Can/Throw/CanThrow0005.png" id="10_eg7ww"]
+[ext_resource type="Texture2D" uid="uid://cc3a6gqk81msf" path="res://Sprites/Can/Throw/CanThrow0006.png" id="11_cjmha"]
+[ext_resource type="Texture2D" uid="uid://dntym52wy30l3" path="res://Sprites/Can/Throw/CanThrow0007.png" id="12_jmktv"]
+[ext_resource type="Texture2D" uid="uid://dlqyeshm0cwij" path="res://Sprites/Can/Throw/CanThrow0008.png" id="13_qrxfi"]
+[ext_resource type="Texture2D" uid="uid://cghybft7u3jb7" path="res://Sprites/Can/Throw/CanThrow0009.png" id="14_4y6lc"]
+[ext_resource type="Texture2D" uid="uid://banrctrfbgg3p" path="res://Sprites/Can/Walk/CanWalk0000.png" id="15_v8f82"]
+[ext_resource type="Texture2D" uid="uid://cngjb80fht4fd" path="res://Sprites/Can/Walk/CanWalk0001.png" id="16_o1d4o"]
+[ext_resource type="Texture2D" uid="uid://2oa1j8u0pi6e" path="res://Sprites/Can/Walk/CanWalk0002.png" id="17_vunme"]
+[ext_resource type="Texture2D" uid="uid://dbfq8l0nns2b5" path="res://Sprites/Can/Walk/CanWalk0003.png" id="18_5yipn"]
+[ext_resource type="AudioStream" uid="uid://d12166rcku3l1" path="res://SFX/canthrow.wav" id="23_f2pfo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iycek"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_j3db0")
+}],
+"loop": 1,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3yqq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tgxfr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uxs43")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_f2pfo")
+}],
+"loop": 1,
+"name": &"Stun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ioapw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_iycek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mtjvw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j3db0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f2pfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_eg7ww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cjmha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jmktv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_qrxfi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4y6lc")
+}],
+"loop": 0,
+"name": &"Throw",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_v8f82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_o1d4o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_vunme")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_5yipn")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtjvw"]
+size = Vector2(200, 372)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3db0"]
+size = Vector2(267, 377)
+
+[node name="Can" type="CharacterBody2D" unique_id=1224367769 node_paths=PackedStringArray("AttackSound", "CollisionShape", "AnimatedSprite", "EnemyHurtbox")]
+scale = Vector2(0.32, 0.32)
+collision_layer = 2
+script = ExtResource("1_ioapw")
+EnemyProjectile = ExtResource("2_iycek")
+AttackSound = NodePath("AttackSound")
+CollisionShape = NodePath("CollisionShape2D")
+AnimatedSprite = NodePath("AnimatedSprite2D")
+EnemyHurtbox = NodePath("Hurtbox")
+metadata/_custom_type_script = "uid://fr0uwdva1j0m"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1246146508]
+process_mode = 3
+sprite_frames = SubResource("SpriteFrames_iycek")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=599242583]
+position = Vector2(11, 48)
+shape = SubResource("RectangleShape2D_mtjvw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1813766052]
+collision_layer = 2
+script = ExtResource("5_3yqq0")
+metadata/_custom_type_script = "uid://bpeonx7johlpd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1257058488]
+position = Vector2(12.5, 48.5)
+shape = SubResource("RectangleShape2D_j3db0")
+debug_color = Color(0.91814625, 0.24823844, 0.36852866, 0.41960785)
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="." unique_id=567419269]
+stream = ExtResource("23_f2pfo")
+
+[connection signal="characterhurt" from="Hurtbox" to="." method="_on_hurtbox_characterhurt"]

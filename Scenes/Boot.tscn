@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://btn2f06syhx4j"]
+
+[ext_resource type="Texture2D" uid="uid://sbpa2macvm20" path="res://Sprites/Boot/BootIdle0000.png" id="2_hgeoe"]
+[ext_resource type="Texture2D" uid="uid://3pbyuxryiqhm" path="res://Sprites/Boot/die0000.png" id="2_tk7xo"]
+[ext_resource type="Script" uid="uid://bpeonx7johlpd" path="res://Scripts/HurtboxClass.gd" id="3_0830c"]
+[ext_resource type="Texture2D" uid="uid://bu0cl5cs444ak" path="res://Sprites/Boot/BootIdle0001.png" id="3_tk7xo"]
+[ext_resource type="Texture2D" uid="uid://djq354ti3h7sp" path="res://Sprites/Boot/BootIdle0002.png" id="4_scl1n"]
+[ext_resource type="Texture2D" uid="uid://omuitvy8q5w6" path="res://Sprites/Boot/BootIdle0003.png" id="5_dhkrs"]
+[ext_resource type="Texture2D" uid="uid://cmh2px05vxvqw" path="res://Sprites/Boot/Kick/bootkick0000.png" id="6_5xdhn"]
+[ext_resource type="Texture2D" uid="uid://bf8pxckapmweg" path="res://Sprites/Boot/Kick/bootkick0001.png" id="7_4jyny"]
+[ext_resource type="Texture2D" uid="uid://d1whh75es8v2r" path="res://Sprites/Boot/Kick/bootkick0002.png" id="8_vh8xy"]
+[ext_resource type="Texture2D" uid="uid://ycy650dfjebs" path="res://Sprites/Boot/Kick/bootkick0003.png" id="9_qjcj6"]
+[ext_resource type="Texture2D" uid="uid://dxbxeupw34udm" path="res://Sprites/Boot/Kick/bootkick0004.png" id="10_4ycey"]
+[ext_resource type="Texture2D" uid="uid://ctux6ulqyk3xt" path="res://Sprites/Boot/Kick/bootkick0005.png" id="11_8cim4"]
+[ext_resource type="Texture2D" uid="uid://c0wgkda2uat01" path="res://Sprites/Boot/Walk/WalkNew0000.png" id="12_dau7x"]
+[ext_resource type="Texture2D" uid="uid://da5y1bluhe85f" path="res://Sprites/Boot/BootStun.png" id="12_e5jjq"]
+[ext_resource type="Texture2D" uid="uid://c2t1i6ekkav2c" path="res://Sprites/Boot/Walk/WalkNew0001.png" id="13_e5jjq"]
+[ext_resource type="Texture2D" uid="uid://cjkdlgmfwm3sc" path="res://Sprites/Boot/Walk/WalkNew0002.png" id="14_wh887"]
+[ext_resource type="Texture2D" uid="uid://cjn2w1x5gdb6c" path="res://Sprites/Boot/Walk/WalkNew0003.png" id="15_tlial"]
+[ext_resource type="Script" uid="uid://m6t3fmvxm3l6" path="res://Scripts/HitboxClass.gd" id="17_dau7x"]
+[ext_resource type="AudioStream" uid="uid://b16yrcvbgrnqm" path="res://SFX/kick.wav" id="19_wh887"]
+
+[sub_resource type="GDScript" id="GDScript_dau7x"]
+script/source = "extends Enemy
+
+const SPEED = 300
+@onready var KickSFX: AudioStreamPlayer2D = $BootKickSFX
+
+func _ready() -> void:
+	AnimatedSprite.play(\"Idle\")
+
+func _process(_delta: float) -> void:
+	if not State == \"Dead\" and StunTime <= 0:
+		
+		if direction > 0:
+			AnimatedSprite.flip_h = false
+		elif direction < 0:
+			AnimatedSprite.flip_h = true
+		
+		
+		if is_on_wall() and is_on_floor():
+			velocity.y = -1000
+		
+		if AttackCooldown <= 0:
+			if abs(distance) < 100:
+				AnimatedSprite.play(\"Attack\")
+				AttackCooldown = 2
+				KickSFX.play()
+			else:
+				if not Attacking:
+					velocity.x = move_toward(velocity.x, direction * SPEED, 200)
+					AnimatedSprite.play(\"Walk\")
+
+func Attacks():
+	Attacking = true
+	if AnimatedSprite.animation == \"Attack\":
+		SetHitbox(2, 3, 0)
+	else:
+		Attacking = false
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jpr5"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": ExtResource("6_5xdhn")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_4jyny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vh8xy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qjcj6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4ycey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_8cim4")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tk7xo")
+}],
+"loop": 1,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hgeoe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tk7xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_scl1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dhkrs")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_e5jjq")
+}],
+"loop": 0,
+"name": &"Stun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_dau7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_e5jjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_wh887")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tlial")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+size = Vector2(335, 414.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axjua"]
+size = Vector2(335, 412)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxamf"]
+size = Vector2(470.00006, 392.50006)
+
+[node name="Boot" type="CharacterBody2D" unique_id=256083261 node_paths=PackedStringArray("AttackHitboxes", "CollisionShape", "AnimatedSprite", "EnemyHurtbox")]
+z_index = 1
+scale = Vector2(0.32, 0.32)
+collision_layer = 2
+script = SubResource("GDScript_dau7x")
+health = 180
+AttackHitboxes = [NodePath("Hitbox")]
+CollisionShape = NodePath("CollisionShape2D")
+AnimatedSprite = NodePath("AnimatedSprite2D")
+EnemyHurtbox = NodePath("Hurtbox")
+metadata/_custom_type_script = "uid://baptqxwu83h14"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=34249127]
+process_mode = 3
+sprite_frames = SubResource("SpriteFrames_2jpr5")
+animation = &"Idle"
+frame_progress = 0.9384368
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1878180085]
+position = Vector2(-0.5, 20.250008)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1064907434]
+collision_layer = 2
+script = ExtResource("3_0830c")
+metadata/_custom_type_script = "uid://bpeonx7johlpd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=195596417]
+position = Vector2(0.5, 19.00001)
+shape = SubResource("RectangleShape2D_axjua")
+debug_color = Color(0.8494895, 0.34631732, 0.3815666, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=588643068]
+collision_mask = 4
+script = ExtResource("17_dau7x")
+metadata/_custom_type_script = "uid://m6t3fmvxm3l6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=697739334]
+position = Vector2(80.00001, 31.24999)
+shape = SubResource("RectangleShape2D_pxamf")
+
+[node name="BootKickSFX" type="AudioStreamPlayer2D" parent="." unique_id=463563742]
+stream = ExtResource("19_wh887")
+
+[connection signal="characterhurt" from="Hurtbox" to="." method="_on_hurtbox_characterhurt"]

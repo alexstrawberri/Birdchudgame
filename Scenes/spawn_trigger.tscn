@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cger7lywsvbvd"]
+
+[ext_resource type="Script" uid="uid://cgy3erm7ujkic" path="res://Scripts/EnemySpawnTrigger.gd" id="1_lfrqk"]
+
+[node name="SpawnTrigger" type="Area2D" unique_id=1813231612]
+collision_mask = 4
+script = ExtResource("1_lfrqk")
+metadata/_custom_type_script = "uid://cgy3erm7ujkic"

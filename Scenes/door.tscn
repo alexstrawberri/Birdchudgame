@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dyr05r14skltf"]
+
+[ext_resource type="Texture2D" uid="uid://bh271vlnfpru3" path="res://Sprites/Door.png" id="1_w6aom"]
+[ext_resource type="Texture2D" uid="uid://mei7vg3t4rae" path="res://Sprites/PressS.png" id="2_p0e35"]
+
+[sub_resource type="GDScript" id="GDScript_p0e35"]
+script/source = "extends Area2D
+
+@export var TargetPosition: Marker2D
+@onready var PressIcon = $PressS
+
+func _physics_process(delta: float) -> void:
+	PressIcon.visible = false
+	if len(get_overlapping_bodies()) > 0:
+		PressIcon.visible = true
+		if Input.is_action_just_pressed(\"Down\"):
+			get_overlapping_bodies()[0].global_position = TargetPosition.global_position
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+size = Vector2(318, 347)
+
+[node name="Door" type="Area2D" unique_id=894756717]
+collision_mask = 4
+script = SubResource("GDScript_p0e35")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1196768313]
+scale = Vector2(0.55999863, 0.55999863)
+texture = ExtResource("1_w6aom")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1192743959]
+position = Vector2(3.9999998, 13.999999)
+scale = Vector2(0.55999863, 0.55999863)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="PressS" type="TextureRect" parent="." unique_id=1062956679]
+offset_left = -120.0
+offset_top = -242.0
+offset_right = 136.0
+offset_bottom = 14.0
+scale = Vector2(0.53736603, 0.53736603)
+pivot_offset = Vector2(124.285706, 128.57141)
+texture = ExtResource("2_p0e35")

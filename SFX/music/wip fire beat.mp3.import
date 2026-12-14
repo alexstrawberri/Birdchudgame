@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxh75apc2buol"
+path="res://.godot/imported/wip fire beat.mp3-950b109c3b452538b479217c09ed28ff.mp3str"
+
+[deps]
+
+source_file="res://SFX/music/wip fire beat.mp3"
+dest_files=["res://.godot/imported/wip fire beat.mp3-950b109c3b452538b479217c09ed28ff.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

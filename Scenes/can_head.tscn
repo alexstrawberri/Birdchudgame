@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dbvodpc7yvl"]
+
+[ext_resource type="Script" uid="uid://ddsjd66ttpeo8" path="res://Scripts/ProjectileClass.gd" id="1_y8pwj"]
+[ext_resource type="Texture2D" uid="uid://bn7jc37tn66ag" path="res://Sprites/Can/Spin/canheadspin0000.png" id="2_fusua"]
+[ext_resource type="Texture2D" uid="uid://cr26weg27otf8" path="res://Sprites/Can/Spin/canheadspin0001.png" id="3_80jpe"]
+[ext_resource type="Texture2D" uid="uid://f4jpkgdjeumk" path="res://Sprites/Can/Spin/canheadspin0002.png" id="4_ww54q"]
+[ext_resource type="Texture2D" uid="uid://cpnd3wihsvgc6" path="res://Sprites/Can/Spin/canheadspin0003.png" id="5_54oer"]
+[ext_resource type="Texture2D" uid="uid://d3yejetbh4jgd" path="res://Sprites/Can/Spin/canheadspin0004.png" id="6_tagfu"]
+[ext_resource type="Texture2D" uid="uid://b8pqp2gr0o582" path="res://Sprites/Can/Spin/canheadspin0005.png" id="7_rlq10"]
+[ext_resource type="Script" uid="uid://m6t3fmvxm3l6" path="res://Scripts/HitboxClass.gd" id="8_fusua"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jpr5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fusua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_80jpe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ww54q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_54oer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tagfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rlq10")
+}],
+"loop": 1,
+"name": &"Spin",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+size = Vector2(20, 41.875008)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axjua"]
+size = Vector2(37, 44)
+
+[node name="CanHead" type="RigidBody2D" unique_id=857560253 node_paths=PackedStringArray("ProjectileHitbox")]
+collision_layer = 8
+script = ExtResource("1_y8pwj")
+BreakOnImpact = true
+ProjectileHitbox = NodePath("Hitbox")
+metadata/_custom_type_script = "uid://ddsjd66ttpeo8"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1564546785]
+scale = Vector2(0.32000202, 0.32000202)
+sprite_frames = SubResource("SpriteFrames_2jpr5")
+animation = &"Spin"
+frame_progress = 0.49055997
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=78717266]
+position = Vector2(0, 3)
+scale = Vector2(2.8200288, 1.3883157)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=78944118]
+collision_mask = 4
+script = ExtResource("8_fusua")
+metadata/_custom_type_script = "uid://m6t3fmvxm3l6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1908011786]
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_axjua")
+debug_color = Color(0.92969346, 0.24401614, 0.27815804, 0.41960785)
+
+[connection signal="HitboxHitDetected" from="Hitbox" to="." method="_on_hitbox_hit_detected"]

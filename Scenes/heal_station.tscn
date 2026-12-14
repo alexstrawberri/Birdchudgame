@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://do53q0s58f4a3"]
+
+[ext_resource type="Texture2D" uid="uid://rel2cydhyli5" path="res://Sprites/HealStation/HealStation.png" id="1_up57j"]
+[ext_resource type="Texture2D" uid="uid://cwdgxepckot2b" path="res://Sprites/HealStation/HealRegenerate0000.png" id="2_s8wds"]
+[ext_resource type="Texture2D" uid="uid://c8k5e0gbfh031" path="res://Sprites/HealStation/HealRegenerate0001.png" id="3_0srdq"]
+[ext_resource type="Texture2D" uid="uid://b0ujbjai4jv6p" path="res://Sprites/HealStation/HealRegenerate0002.png" id="4_vnfvv"]
+[ext_resource type="Texture2D" uid="uid://ckpr80brns1jq" path="res://Sprites/HealStation/HealRegenerate0003.png" id="5_guasw"]
+[ext_resource type="Texture2D" uid="uid://bsyr2wjftb0xc" path="res://Sprites/HealStation/HealRegenerate0004.png" id="6_lua2n"]
+[ext_resource type="AudioStream" uid="uid://bqcyeoyuh8ifu" path="res://SFX/vendingmachine.wav" id="7_0srdq"]
+
+[sub_resource type="GDScript" id="GDScript_tog3x"]
+script/source = "extends Area2D
+
+@onready var Sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var Sound: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
+var ArmmingTime = 1
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	Sprite.play(\"Base\")
+
+func _process(delta: float) -> void:
+	if ArmmingTime > 0:
+		ArmmingTime -= 1 * delta
+
+func _on_body_entered(body: CharacterBody2D):
+	if ArmmingTime <= 0:
+		if Sprite.animation == \"Base\":
+			Sound.play()
+			Sprite.play(\"Regen\")
+			body.Health = 200
+			CheckpointManager.StoreCheckpoint(body.global_position)
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	Sprite.play(\"Base\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+size = Vector2(353, 385)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jpr5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_up57j")
+}],
+"loop": 1,
+"name": &"Base",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s8wds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0srdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vnfvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_guasw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lua2n")
+}],
+"loop": 0,
+"name": &"Regen",
+"speed": 5.0
+}]
+
+[node name="HealStation" type="Area2D" unique_id=685642112]
+scale = Vector2(0.5, 0.5)
+collision_mask = 4
+script = SubResource("GDScript_tog3x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=856830628]
+position = Vector2(5.5, 25.5)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=662171890]
+sprite_frames = SubResource("SpriteFrames_2jpr5")
+animation = &"Regen"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=837478919]
+stream = ExtResource("7_0srdq")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

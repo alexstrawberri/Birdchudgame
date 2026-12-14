@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://cj5pggygto3fb"]
+
+[ext_resource type="Texture2D" uid="uid://cmh2px05vxvqw" path="res://Sprites/Boot/Kick/bootkick0000.png" id="2_ob4iy"]
+[ext_resource type="Texture2D" uid="uid://bf8pxckapmweg" path="res://Sprites/Boot/Kick/bootkick0001.png" id="3_nwn42"]
+[ext_resource type="Texture2D" uid="uid://d1whh75es8v2r" path="res://Sprites/Boot/Kick/bootkick0002.png" id="4_5o7w7"]
+[ext_resource type="Texture2D" uid="uid://ycy650dfjebs" path="res://Sprites/Boot/Kick/bootkick0003.png" id="5_kcwhi"]
+[ext_resource type="Texture2D" uid="uid://dxbxeupw34udm" path="res://Sprites/Boot/Kick/bootkick0004.png" id="6_m08tc"]
+[ext_resource type="Texture2D" uid="uid://ctux6ulqyk3xt" path="res://Sprites/Boot/Kick/bootkick0005.png" id="7_i8rsx"]
+[ext_resource type="Texture2D" uid="uid://3pbyuxryiqhm" path="res://Sprites/Boot/die0000.png" id="8_jlrkw"]
+[ext_resource type="Texture2D" uid="uid://sbpa2macvm20" path="res://Sprites/Boot/BootIdle0000.png" id="9_kff6a"]
+[ext_resource type="Texture2D" uid="uid://bu0cl5cs444ak" path="res://Sprites/Boot/BootIdle0001.png" id="10_mav1r"]
+[ext_resource type="Texture2D" uid="uid://djq354ti3h7sp" path="res://Sprites/Boot/BootIdle0002.png" id="11_k27k6"]
+[ext_resource type="Texture2D" uid="uid://omuitvy8q5w6" path="res://Sprites/Boot/BootIdle0003.png" id="12_700ex"]
+[ext_resource type="Texture2D" uid="uid://da5y1bluhe85f" path="res://Sprites/Boot/BootStun.png" id="13_5u1hn"]
+[ext_resource type="Texture2D" uid="uid://c0wgkda2uat01" path="res://Sprites/Boot/Walk/WalkNew0000.png" id="14_j0yvu"]
+[ext_resource type="Texture2D" uid="uid://c2t1i6ekkav2c" path="res://Sprites/Boot/Walk/WalkNew0001.png" id="15_gidmi"]
+[ext_resource type="Texture2D" uid="uid://cjkdlgmfwm3sc" path="res://Sprites/Boot/Walk/WalkNew0002.png" id="16_16q7a"]
+[ext_resource type="Texture2D" uid="uid://cjn2w1x5gdb6c" path="res://Sprites/Boot/Walk/WalkNew0003.png" id="17_hv7m6"]
+[ext_resource type="Script" uid="uid://bpeonx7johlpd" path="res://Scripts/HurtboxClass.gd" id="18_ucmo2"]
+
+[sub_resource type="GDScript" id="GDScript_t0ymg"]
+script/source = "extends Enemy
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gh2jk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ob4iy")
+}, {
+"duration": 1.5,
+"texture": ExtResource("3_nwn42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5o7w7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kcwhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_m08tc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_i8rsx")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_jlrkw")
+}],
+"loop": 1,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_kff6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_mav1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_k27k6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_700ex")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_5u1hn")
+}],
+"loop": 0,
+"name": &"Stun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_j0yvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_gidmi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_16q7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_hv7m6")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjjhb"]
+size = Vector2(335, 414.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f2cxl"]
+size = Vector2(335, 412)
+
+[node name="DummyBoot" type="CharacterBody2D" unique_id=1380352148 node_paths=PackedStringArray("CollisionShape", "AnimatedSprite", "EnemyHurtbox")]
+process_mode = 3
+scale = Vector2(0.32, 0.32)
+collision_layer = 2
+script = SubResource("GDScript_t0ymg")
+health = 1000
+CollisionShape = NodePath("CollisionShape2D")
+AnimatedSprite = NodePath("AnimatedSprite2D")
+EnemyHurtbox = NodePath("Hurtbox")
+metadata/_custom_type_script = "uid://baptqxwu83h14"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1163392946]
+sprite_frames = SubResource("SpriteFrames_gh2jk")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1839778192]
+position = Vector2(-0.5, 20.250008)
+shape = SubResource("RectangleShape2D_vjjhb")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1479801801]
+collision_layer = 2
+script = ExtResource("18_ucmo2")
+metadata/_custom_type_script = "uid://bpeonx7johlpd"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1760159384]
+position = Vector2(0.5, 19.00001)
+shape = SubResource("RectangleShape2D_f2cxl")
+debug_color = Color(0.8494895, 0.34631732, 0.3815666, 0.41960785)
+
+[connection signal="characterhurt" from="Hurtbox" to="." method="_on_hurtbox_characterhurt"]

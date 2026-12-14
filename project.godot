@@ -11,14 +11,22 @@ config_version=5
 [application]
 
 config/name="eight eleven type shit"
-run/main_scene="uid://bg736is62efhb"
+run/main_scene="uid://8skk4r8o31js"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+
+[autoload]
+
+HitstopManager="*uid://clp42jte3q5tv"
+CheckpointManager="*uid://xjf22olx2ujr"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+Player=""
 
 [input]
 
@@ -62,6 +70,18 @@ Block={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":75,"key_label":0,"unicode":107,"location":0,"echo":false,"script":null)
 ]
 }
+Burst={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":76,"key_label":0,"unicode":108,"location":0,"echo":false,"script":null)
+]
+}
+
+[layer_names]
+
+2d_physics/layer_1="Base"
+2d_physics/layer_2="Entities"
+2d_physics/layer_3="PlayerLayer"
+2d_physics/layer_4="Projectiles"
 
 [physics]
 
@@ -70,3 +90,4 @@ Block={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.14155143, 0.18212852, 0.2799481, 1)

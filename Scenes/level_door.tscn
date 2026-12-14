@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://c5njtb1tqfdmh"]
+
+[ext_resource type="Texture2D" uid="uid://cijueqpt577k7" path="res://Sprites/DoorBase.png" id="1_xyi6x"]
+[ext_resource type="Texture2D" uid="uid://mei7vg3t4rae" path="res://Sprites/PressS.png" id="2_agusm"]
+
+[sub_resource type="GDScript" id="GDScript_agusm"]
+script/source = "extends Area2D
+
+@export var TargetScene = \"res://Scenes/Games/game.tscn\"
+@onready var PressIcon = $PressS
+
+@onready var Player: CharacterBody2D = get_tree().get_first_node_in_group(\"Player\")
+
+func _physics_process(_delta: float) -> void:
+	PressIcon.visible = false
+	if Player in get_overlapping_bodies():
+		PressIcon.visible = true
+		if Input.is_action_just_pressed(\"Down\"):
+			CheckpointManager.ClearCheckpoint()
+			get_tree().change_scene_to_file(TargetScene)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jpr5"]
+size = Vector2(323, 426)
+
+[node name="LevelDoor" type="Area2D" unique_id=1982467887]
+z_index = -1
+scale = Vector2(0.7, 0.7)
+collision_mask = 4
+script = SubResource("GDScript_agusm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=178063296]
+z_index = -2
+texture = ExtResource("1_xyi6x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=578713150]
+position = Vector2(-9.5, -17)
+shape = SubResource("RectangleShape2D_2jpr5")
+
+[node name="PressS" type="TextureRect" parent="." unique_id=1811797991]
+offset_left = -132.85715
+offset_top = -214.28574
+offset_right = 123.14285
+offset_bottom = 41.714264
+scale = Vector2(0.53736603, 0.53736603)
+pivot_offset = Vector2(124.285706, 128.57141)
+texture = ExtResource("2_agusm")
